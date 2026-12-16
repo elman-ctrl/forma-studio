@@ -1,24 +1,61 @@
 <!doctype html>
 <html lang="en">
-<head>
-<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Forma — Architecture & Interiors</title>
-<meta name="description" content="Explore nine conceptual architectural projects in the Forma Studio archive.">
-<link rel="stylesheet" href="style.css"><script defer src="studio.js"></script>
-</head>
-<body>
-<header><a href="#" class="brand">forma<sup>✳</sup></a><nav><a href="#work">Projects</a><button id="about">Studio</button><button id="saved">Saved (0)</button></nav></header>
-<main>
-<section id="hero" aria-label="Featured projects">
-<img id="cover" alt="">
-<div class="intro" aria-live="polite"><small id="meta"></small><h1></h1><button id="explore">View project ↗</button></div>
-<div class="pager"><span id="count"></span><button id="prev" aria-label="Previous project">←</button><button id="next" aria-label="Next project">→</button></div>
-</section>
-<section id="work">
-<div class="bar"><h2>Project index</h2><div id="filters"></div></div>
-<div class="tools"><input type="search" placeholder="Search by name, city or year" aria-label="Search projects"><button id="layout" aria-label="Switch layout">☰ List view</button></div>
-<div id="gallery"></div></section>
-</main>
-<footer>Forma Studio · Concept archive <a href="#">Back to top ↑</a></footer>
-<dialog aria-labelledby="title"><button id="close" aria-label="Close">×</button><div id="detail"></div></dialog>
-</body></html>
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <title>Forma — Architecture & Interiors</title>
+    <meta
+      name="description"
+      content="Explore nine conceptual architectural projects in the Forma Studio archive."
+    />
+    <link rel="stylesheet" href="style.css" />
+    <script defer src="studio.js"></script>
+  </head>
+  <body>
+    <header>
+      <a href="#" class="brand">forma<sup>✳</sup></a>
+      <nav>
+        <a href="#work">Projects</a><button id="about">Studio</button
+        ><button id="saved">Saved (0)</button>
+      </nav>
+    </header>
+    <main>
+      <section id="hero" aria-label="Featured projects">
+        <img id="cover" alt="" />
+        <div class="intro" aria-live="polite">
+          <small id="meta"></small>
+          <h1></h1>
+          <button id="explore">
+            View project <span class="arrow" aria-hidden="true">→</span>
+          </button>
+        </div>
+        <div class="pager">
+          <span id="count"></span
+          ><button id="prev" aria-label="Previous project">←</button
+          ><button id="next" aria-label="Next project">→</button>
+        </div>
+      </section>
+      <section id="work">
+        <div class="bar">
+          <h2>Project index</h2>
+          <div id="filters"></div>
+        </div>
+        <div class="tools">
+          <input
+            type="search"
+            placeholder="Search by name, city or year"
+            aria-label="Search projects"
+          /><button id="layout" aria-label="Switch layout">☰ List view</button>
+        </div>
+        <div id="gallery"></div>
+      </section>
+    </main>
+    <footer>
+      Forma Studio · Concept archive <a href="#">Back to top ↑</a>
+    </footer>
+    <dialog aria-labelledby="title">
+      <button id="close" aria-label="Close">×</button>
+      <div id="detail"></div>
+    </dialog>
+  </body>
+</html>
