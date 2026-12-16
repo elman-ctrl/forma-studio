@@ -1,0 +1,17 @@
+name: Browser checks
+on: [push, pull_request]
+permissions:
+  contents: read
+jobs:
+  gallery:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v6
+      - uses: actions/setup-python@v6
+        with:
+          python-version: '3.12'
+      - run: pip install playwright && playwright install --with-deps chromium
+      - run: |
+          python -m http.server 8187 --bind 127.0.0.1 &
+          curl --retry 5 --retry-connrefused -fsS http://127.0.0.1:8187/ > /dev/null
+          python check.py
