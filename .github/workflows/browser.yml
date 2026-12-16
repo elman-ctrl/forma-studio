@@ -12,12 +12,14 @@ jobs:
         with:
           node-version: 24
       - run: pnpm install --frozen-lockfile
+      - run: pnpm lint
       - run: pnpm build
       - uses: actions/setup-python@v6
         with:
           python-version: '3.12'
       - run: pip install playwright && playwright install --with-deps chromium
       - run: |
-          python -m http.server 8187 --bind 127.0.0.1 --directory frontend/dist &
+          python -m http.server 8187 --bind 127.0.0.1 --directory frontend/out &
           curl --retry 5 --retry-connrefused -fsS http://127.0.0.1:8187/ > /dev/null
           pnpm test
+

@@ -1,9 +1,7 @@
 services:
-  site:
+  web:
     image: nginx:alpine
-    ports: ["127.0.0.1:${PORT:-8187}:80"]
+    ports:
+      - "127.0.0.1:${PORT:-8187}:80"
     volumes:
-      - ./template/index.html:/usr/share/nginx/html/index.html:ro
-      - ./frontend/src/photos:/usr/share/nginx/html/photos:ro
-      - ./frontend/src/studio.js:/usr/share/nginx/html/studio.js:ro
-      - ./frontend/src/style.css:/usr/share/nginx/html/style.css:ro
+      - ./frontend/out:/usr/share/nginx/html:ro

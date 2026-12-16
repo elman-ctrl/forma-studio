@@ -1,14 +1,14 @@
 # Forma Studio
 
-A responsive architecture archive built with semantic HTML, CSS Grid and vanilla JavaScript. Nine fictional briefs pair architectural photographs with notes on materials, light and space.
+A responsive architecture archive built with Next.js, CSS Grid and JavaScript. Nine fictional briefs pair architectural photographs with notes on materials, light and space.
 
 ![Desktop archive](template/previews/preview-1440.png)
 
-[Mobile screenshot](template/previews/preview-390.png) · [Interaction code](frontend/src/studio.js) · [Browser checks](frontend/tests/check.py)
+[Mobile screenshot](template/previews/preview-390.png) · [Interaction code](frontend/components/interactions.js) · [Browser checks](frontend/tests/check.py)
 
 ## Explore locally
 
-Run `pnpm dev` from the repository root and visit [Forma](http://127.0.0.1:8187). No bundler or external API is required.
+Run `pnpm dev` from the repository root and visit [Forma](http://127.0.0.1:8187). Next.js serves the local archive without an external API.
 
 - Cycle through featured work and open a project. Copy its URL to share that detail view on the same deployment.
 - Search by city, name or year within a category. Switch between photography and compact list layouts.
@@ -34,4 +34,4 @@ Photos are illustrative and used under the [Unsplash License](https://unsplash.c
 
 ## Workspace
 
-Use Node 24, pnpm 10.28.2 and Python 3 for local development. Run `pnpm install --frozen-lockfile` and `pnpm build` to combine `frontend/src` with `template/index.html` in `frontend/dist`. Alternatively serve the source with `docker compose up`. Both servers accept PORT from .env.
+Use Node 24, pnpm 10.28.2 and Python 3 for local development. Run `pnpm install --frozen-lockfile` and `pnpm build` to combine `frontend/app` with `template/content.html` in `frontend/out`. Serve the build with `docker compose up`. Docker reads PORT from .env.
