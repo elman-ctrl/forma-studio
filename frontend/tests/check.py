@@ -6,12 +6,12 @@ with sync_playwright() as engine:
     for width in (1440, 390, 320):
         page = browser.new_page(viewport={"width": width, "height": 900})
         page.set_default_timeout(3000)
-        page.goto("http://127.0.0.1:8187")
+        page.goto("http://127.0.0.1:" + os.getenv("PORT", "8187"))
         assert page.evaluate("document.documentElement.scrollWidth <= innerWidth")
         assert page.locator("article").count() == 9
         page.evaluate("Promise.all([...document.images].map(i=>{i.loading='eager';return i.decode()}))")
         if width > 320 and os.getenv("CAPTURE"):
-            page.screenshot(path=f"preview-{width}.png", full_page=width > 600)
+            page.screenshot(path=f"template/previews/preview-{width}.png", full_page=width > 600)
         page.click("#next")
         assert page.inner_text("h1") == "The Fold"
         page.click("#explore")

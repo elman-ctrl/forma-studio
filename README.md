@@ -2,13 +2,13 @@
 
 A responsive architecture archive built with semantic HTML, CSS Grid and vanilla JavaScript. Nine fictional briefs pair architectural photographs with notes on materials, light and space.
 
-![Desktop archive](preview-1440.png)
+![Desktop archive](template/previews/preview-1440.png)
 
-[Mobile screenshot](preview-390.png) · [Interaction code](studio.js) · [Browser checks](check.py)
+[Mobile screenshot](template/previews/preview-390.png) · [Interaction code](frontend/src/studio.js) · [Browser checks](frontend/tests/check.py)
 
 ## Explore locally
 
-Run `python -m http.server 8187 --bind 127.0.0.1` from the repository root and visit [Forma](http://127.0.0.1:8187). No bundler or external API is required.
+Run `pnpm dev` from the repository root and visit [Forma](http://127.0.0.1:8187). No bundler or external API is required.
 
 - Cycle through featured work and open a project. Copy its URL to share that detail view on the same deployment.
 - Search by city, name or year within a category. Switch between photography and compact list layouts.
@@ -17,7 +17,7 @@ Run `python -m http.server 8187 --bind 127.0.0.1` from the repository root and v
 
 ## Verify
 
-Keep the server running. In a second terminal run `pip install playwright`, `playwright install chromium` and `python check.py`. The suite checks image decoding, navigation, deep links, persistence, filtering and layout at widths of 320, 390 and 1440 pixels. Set CAPTURE=1 to regenerate screenshots.
+Keep the server running. In a second terminal run `pip install playwright`, `playwright install chromium` and `pnpm test`. The suite checks image decoding, navigation, deep links, persistence, filtering and layout at widths of 320, 390 and 1440 pixels. Set CAPTURE=1 to regenerate screenshots.
 
 ## Image credits
 
@@ -31,3 +31,7 @@ Photos are illustrative and used under the [Unsplash License](https://unsplash.c
 - [1600585154340-be6161a56a0c](https://images.unsplash.com/photo-1600585154340-be6161a56a0c)
 - [1600607687920-4e2a09cf159d](https://images.unsplash.com/photo-1600607687920-4e2a09cf159d)
 - [1613490493576-7fde63acd811](https://images.unsplash.com/photo-1613490493576-7fde63acd811)
+
+## Workspace
+
+Use Node 24, pnpm 10.28.2 and Python 3 for local development. Run `pnpm install --frozen-lockfile` and `pnpm build` to combine `frontend/src` with `template/index.html` in `frontend/dist`. Alternatively serve the source with `docker compose up`. Both servers accept PORT from .env.
